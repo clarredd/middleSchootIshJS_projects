@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>eDnevnik</title>
+        <meta charset="utf-8">
+        <script src="main.js"></script>
+        <style>
+            td{
+                text-align: center;
+            }
+        </style>
+    </head>
+    <body>
+        <button onclick="add();">Dodaj predmet</button>
+        <button onclick="reset();">RESET</button>
+        <button onclick="code();">Prikaži šifrovane podatke</button>
+        <button onclick="read();">Učitaj iz šifrovanih podataka</button>
+        <button onclick="set();">Podesi</button>
+        <button onclick="if(radi){toPrint();}else{if(confirm('NAPOMENA: Kasnije nećete moći da menjate podatke i posle osveživanja će biti izgubljeni. Nastaviti? ')){toPrint();}}">
+            Prikazati verziju za štampu
+        </button>
+        <!--<details open id="view">
+            <summary>Predmeti</summary>
+        </details-->
+        <fieldset id="view">
+            <legend>Predmeti</legend>
+        </fieldset>
+        <small>Made by Marko Jojić</small>
+    </body>
+</html>

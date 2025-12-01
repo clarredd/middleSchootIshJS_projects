@@ -1,0 +1,139 @@
+var settings={
+    ikonice:["icons/sijalica.jpg","icons/kuca.jpg","icons/xo.jpg","icons/zvezdica.jpg",
+    "icons/downloaded/blueprint.png","icons/downloaded/eraser.png","icons/downloaded/computer.png","icons/downloaded/light-bulb.png",
+    "icons/downloaded/paint-palette.png","icons/downloaded/vector.png"],
+    nista:"icons/krst.jpg",
+    upitnik:"icons/upitnik.jpg"
+}
+var click_data={
+    prvi:null,
+    drugi:null
+};
+function start(){
+    var broj=parseInt(prompt("Unesite broj redova i kolona. "));
+    if(!broj){
+        broj=start();
+    }else if(broj**2/2>settings.ikonice.length||broj%2===1){//NIJE DOVOLJNO
+        alert("Vaš broj nije odgovarajući. ");
+        broj=start();
+    }else{
+        make_game(broj);
+    }
+}
+function make_game(broj){
+    var game=document.getElementById('game');
+    game.innerHTML="";
+    function randint(prvi,drugi){
+        return prvi+Math.round(Math.random()*(drugi-prvi));
+    }
+    var matrix=[];
+    var rand=[];
+    var copy_of_settings=settings.ikonice;
+    for(let a=0;a<broj**2/2;a++){
+        let poz=randint(0,copy_of_settings.length-1);
+        //alert(poz);
+        //alert(copy_of_settings.length-1);
+        rand.push(copy_of_settings[poz]);
+        copy_of_settings.splice(poz,1);//delete copy_of_settings[poz];
+    }
+    delete copy_of_settings;
+    //alert(rand);
+    var dostupne_ikonice=rand.concat(rand);
+    for(let y=0;y<broj;y++){
+        matrix.push([]);
+        //alert(dostupne_ikonice);
+        for(let x=0;x<broj;x++){
+            let slika=dostupne_ikonice[randint(0,dostupne_ikonice.length-1)];
+            matrix[y].push(slika);
+            dostupne_ikonice.splice(dostupne_ikonice.indexOf(slika),1);
+        }
+    }
+    delete dostupne_ikonice;
+    for(let y=0;y<matrix.length;y++){
+        let row=document.createElement('tr');
+        game.appendChild(row);
+        for(let x=0;x<matrix[0].length;x++){
+            let field=document.createElement('td');
+            row.appendChild(field);
+            let image=document.createElement('img');
+            field.appendChild(image);
+            image.id=x+":"+y;
+            image.dataset.slika=matrix[x][y];
+            image.src=settings.upitnik;
+            image.style.width="50px";
+            image.style.height=image.style.width;
+            image.onclick=function(){
+                klikni(x+":"+y);
+            };
+        }
+    }
+}
+/*
+function klikni(id){
+    //alert();
+    if(click_data.prvi&&!(id===click_data.prvi)){
+        let elem=document.getElementById(id);
+        elem.src=elem.dataset.slika;
+        click_data.drugi=id;
+
+        let elem1=document.getElementById(click_data.prvi);
+        let elem2=document.getElementById(click_data.drugi);
+        elem2.src=elem2.dataset.slika;
+        //alert();
+        setTimeout(function(){},3000);
+        if(document.getElementById(click_data.prvi).src===document.getElementById(click_data.drugi).src){
+            elem1.src=settings.nista;
+            elem2.src=settings.nista;
+            elem1.onclick=function(){};
+            elem2.onclick=function(){};
+        }else{
+            elem1.src=settings.upitnik;
+            elem2.src=settings.upitnik;
+        }
+        click_data.prvi=null;
+        click_data.drugi=null;          
+    }else{
+        let elem=document.getElementById(id);
+        elem.src=elem.dataset.slika;
+        click_data.prvi=id;
+    }
+}*/
+var sledeci=function(){};
+function klikni(id){
+    if(click_data.prvi&&!(id===click_data.prvi)){
+        let elem=document.getElementById(id);
+        elem.src=elem.dataset.slika;
+        click_data.drugi=id;
+
+        let elem1=document.getElementById(click_data.prvi);
+        let elem2=document.getElementById(click_data.drugi);
+        elem2.src=elem2.dataset.slika;
+        if(document.getElementById(click_data.prvi).src===document.getElementById(click_data.drugi).src){
+            sledeci=function(){
+                elem1.src=settings.nista;
+                elem2.src=settings.nista;
+                elem1.onclick=function(){};
+                elem2.onclick=function(){};
+            }
+            elem1.onclick=sledeci;
+            elem2.onclick=sledeci;
+        }else{
+            sledeci=function(){
+                elem1.src=settings.upitnik;
+                elem2.src=settings.upitnik;
+            }
+        }
+        click_data.prvi=null;
+        click_data.drugi=null;          
+    }else{
+        sledeci();
+        let elem=document.getElementById(id);
+        elem.src=elem.dataset.slika;
+        click_data.prvi=id;
+    }
+}
+addEventListener('load',function(){
+    addEventListener('error',function(){
+        alert("ERROR");
+    });
+});

@@ -1,0 +1,26 @@
+#dugme{
+	color:green;
+	background-color:red;
+}
+#dugme:hover{
+	color:red;
+	background-color:green;
+}
+#minuti{
+	background-color:yellow;
+	color:green;
+	font-size:50px;
+}
+#sekunde{
+	background-color:yellow;
+	color:green;
+	font-size:50px;
+}
+.sat h1{
+	background-color:none;
+	color:aqua;
+	font-size:25px;
+}
+.sat table{
+	background-color:red;
+}

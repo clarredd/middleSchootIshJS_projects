@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Fabrika</title>
+        <script src="program.js"></script>
+    </head>
+    <body>
+        <input type="text" id="komandaUlaz" placeholder="Unesite komandu. " value="">
+        <button onclick="pokreni_komandu();">Pokreni</button>
+        <br>
+        <br>
+        <textarea rows="20" cols="40" readonly="readonly" placeholder="Status se pojavljuje ovde. " id="status"></textarea>
+        <br>
+        <button onclick="document.getElementById('status').textContent='';">Isprazni</button>
+    </body>
+</html>
